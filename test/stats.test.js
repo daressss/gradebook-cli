@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { average, rankStudents, groupSummary } from '../src/stats.js';
 
 test('average: средний балл считается верно', () => {
-  assert.equal(average([8, 9, 10]), 10);
+  assert.equal(average([8, 9, 10]), 9);
   assert.equal(average([]), 0);
 });
 
