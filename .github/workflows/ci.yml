@@ -1,0 +1,31 @@
+# Конвейер непрерывной интеграции проекта gradebook-cli
+name: CI
+
+# Триггеры: push в main и Pull Request в main
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  build-and-test:
+    name: Сборка и тестирование
+    runs-on: ubuntu-latest          # раннер: виртуальная машина GitHub
+    container: node:24-bookworm-slim  # официальный Docker-образ Node.js
+
+    steps:
+      - name: Получение исходного кода
+        uses: actions/checkout@v7
+
+      - name: Установка зависимостей
+        run: npm ci
+
+      - name: Сборка
+        run: npm run build
+
+      - name: Тестирование
+        run: npm test

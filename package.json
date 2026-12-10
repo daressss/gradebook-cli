@@ -1,0 +1,32 @@
+{
+  "name": "gradebook-cli",
+  "version": "1.0.0-SNAPSHOT",
+  "description": "Консольное приложение «Журнал успеваемости»: загрузка, валидация и анализ оценок студентов",
+  "author": "Погрес Д.А. <d.a.pogres@students.psu.by>",
+  "license": "ISC",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "bin": {
+    "gradebook": "dist/gradebook.cjs"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "clean": "rimraf dist logs",
+    "test": "node --test",
+    "build": "node build.mjs",
+    "package": "npm run clean && npm test && npm run build"
+  },
+  "dependencies": {
+    "winston": "^3.19.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "rimraf": "^5.0.10"
+  }
+}
